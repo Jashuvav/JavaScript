@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rock paper scissors</title>
+</head>
+
+<body>
+    <button onclick="
+        playerGame('rock');
+    ">rock</button>
+    <button onclick="
+        playerGame('paper');
+    ">paper</button>
+    <button onclick="
+        playerGame('scissors');
+    ">scissors</button>
+    <script>
+        function playerGame(playerMove){
+            const computerChoice = rps();
+            let result = ' ';
+            if (playerMove === 'rock') {
+                if (computerChoice === 'rock') {
+                    result = 'It\'s a tie!';
+                } else if (computerChoice === 'paper') {
+                    result = 'You lose!';
+                } else {
+                    result = 'You win!';
+                }
+            } else if (playerMove === 'paper') {
+                if (computerChoice === 'rock') {
+                    result = 'You win!';
+                } else if (computerChoice === 'paper') {
+                    result = 'It\'s a tie!';
+                } else {
+                    result = 'You lose!';
+                }
+            } else if (playerMove === 'scissors') {
+                if (computerChoice === 'rock') {
+                    result = 'You lose!';
+                } else if (computerChoice === 'paper') {
+                    result = 'You win!';
+                } else {
+                    result = 'It\'s a tie!';
+                }
+            }
+
+            console.log('Player move:', playerMove);
+            console.log('Computer move:', computerChoice);
+            console.log('Result:', result);
+        }
+        function rps() {
+            // let computerChoice = ' ';
+            const randomNumber = Math.random();
+            let computerChoice = ' '; // this var is used only in this block only if we want to use it anywhere we have to decleare in gloable
+            if (randomNumber >= 0 && randomNumber < 0.34) {
+                computerChoice = 'rock';
+            } else if (randomNumber >= 0.34 && randomNumber < 0.67) {
+                computerChoice = 'paper';
+            } else {
+                computerChoice = 'scissors';
+            }
+            return computerChoice;
+        }
+    </script>
+</body>  
+
+</html>
